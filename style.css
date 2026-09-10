@@ -1,0 +1,242 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+html {
+  font-size: 100%;
+}
+body {
+  font-family: "Roboto Condensed", sans-serif;
+}
+
+.header {
+  background-color: #fff;
+  width: 100%;
+  height: 7rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 1rem;
+}
+.searchByGeo-container {
+  background-color: rgb(123, 209, 130);
+  width: 100;
+  height: 12rem;
+}
+.AuthSectionContainer {
+  width: 10rem;
+  height: 4rem;
+  background-color: rgb(233, 219, 219);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-direction: row;
+  position: relative;
+}
+.userDropdown {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-right: 1rem;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 1.2rem;
+  position: absolute;
+  background-color: #d8d8e7;
+  width: 10rem;
+  height: 5rem;
+  top: 4rem;
+  left: 5rem;
+  display: none;
+  border-radius: 5px;
+  border: 1px solid #000;
+  background-color: transparent;
+}
+.cartCount {
+  position: absolute;
+  top: -0.5rem;
+  left: 1rem;
+  background-color: red;
+  color: white;
+  border-radius: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.cartModal {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 60%;
+  height: 30rem;
+  transform: translate(-50%, -50%);
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  background-color: #db6c6c;
+  padding: 1.5rem;
+}
+.hiddenuserDropdown {
+  display: flex;
+}
+.authLinks {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.2rem;
+}
+.search-Container {
+  display: flex;
+  background-color: rgb(204, 140, 22);
+  .inputSearch {
+    background-color: #ddd;
+    width: 15rem;
+    height: 2.5rem;
+    border: none;
+  }
+  .search-btn {
+    background-color: rgb(61, 219, 101);
+    border: none;
+    width: 4rem;
+    height: 2.5rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    outline: none;
+  }
+  .search-btn:hover {
+    opacity: 0.6;
+  }
+}
+
+.Logo-container {
+  background-color: blue;
+}
+.main {
+  padding: 1rem;
+  width: 100%;
+  height: max-content;
+  background-color: rgb(214, 171, 200);
+  display: grid;
+  grid-template-columns: 20% 80%;
+}
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 2rem;
+  padding: 1rem;
+
+  height: max-content;
+}
+.filterBox-container {
+  width: 95%;
+  height: 50rem;
+  border: 2px solid black;
+}
+.card {
+  width: 15rem;
+  border-radius: 5px;
+
+  border: 1px solid #000;
+  height: 19rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+#addTocard {
+  display: inline-block;
+  width: 6rem;
+  height: 3rem;
+  font-size: l.2rem;
+  border: none;
+  margin-bottom: 0.3rem;
+  background-color: #4f46e5; /* رنگ بنفش */
+  color: white;
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.footer {
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 10rem;
+  background-color: #222;
+}
+.cartModal {
+  display: grid;
+  grid-template-rows: 10% 85%;
+  gap: 2rem;
+  height: auto;
+ 
+}
+ 
+.toggleModal {
+  display: block;
+}
+.ContentContainer {
+  background-color: #db6c6c;
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid #000;
+}
+.table {
+  width: 100%;
+
+  height: auto;
+}
+
+thead {
+  border: 1px solid #000;
+  height: auto;
+}
+
+thead th {
+  background-color: #4f46e5;
+  padding: 0.5rem;
+  text-align: center;
+}
+.detailsContainerTable {
+  background-color: red;
+  width: 100%;
+}
+td {
+  border: 1px solid #000;
+  padding: 0.5rem;
+  text-align: center;
+  background-color: #ddd;
+}
+#addMinesBtn {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: none;
+}
+#addMinesBtn.mines {
+  background-color: rgba(214, 97, 97, 0.877);
+}
+#addMinesBtn.add {
+  background-color: rgba(53, 235, 92, 0.877);
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html dir="rtl" lang="en">
+  <head>
+    <link rel="stylesheet" href="./login.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+  </head>
+  <body>
+    <div id="notification">notification</div>
+     
+    <div class="conatiner">
+      <h2 class="row-1">ورود به سایت</h2>
+      <form id="form" class="row-2">
+        <input
+          name="username"
+          class="input"
+          type="text"
+          placeholder="نام کاربری..."
+          required
+        />
+        <input
+          name="password"
+          class="input"
+          type="text"
+          placeholder="رمز را وارد کنید..."
+          required
+        />
+        <button name="submit" class="input btn-login">ورود</button>
+      </form>
+      <div class="row-3">
+        <p>حساب ندارید؟</p>
+        <a href="../signup/signUp.html">ثبت نام</a>
+      </div>
+    </div>
+    <script src="./login.js"></script>
+  </body>
+</html>

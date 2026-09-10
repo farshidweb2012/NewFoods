@@ -1,0 +1,94 @@
+body {
+padding: 0;
+margin: 0;
+box-sizing: border-box;
+}
+
+.conatiner {
+  background-color: #ddd;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28rem;
+  height: 26em;
+  border-radius: 5px;
+  display: grid;
+  grid-template-rows: 20% 60% 20%;
+}
+form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background-color: #ddd;
+  padding: 1rem;
+  gap: 1rem;
+}
+.row-1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.row-3 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+}
+.input {
+  width: 14rem;
+  height: 2.7rem;
+  border: none;
+  outline: none;
+  font-size: 1.1rem;
+}
+.btn-signUp {
+  font-size: 1.2rem;
+  height: 3rem;
+  display: inline-block;
+  background-color: rgb(141, 86, 243);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.btn-signUp:hover {
+  opacity: 0.8;
+}
+
+#notification {
+  position: fixed;
+  right: 50%;
+  transform: translateX(50%);
+  background-color: rgb(80, 230, 35);
+  text-align: center;
+  display: none;
+  width: 12rem;
+  height: 3rem;
+  padding-top: 1rem;
+  border-radius: 5px;
+   transition: all 0.6s ease-in-out;
+   
+}
+
+#notification.show{
+  display: block;
+   background-color: rgb(80, 230, 35);
+}
+#notification.error{
+  background-color: red;
+  color: white;
+}
+@media (max-width: 768px) {
+  body {
+    font-size: 60%;
+  }
+  .conatiner {
+    min-width: 600px;
+    max-width: 800px;
+    display: grid;
+    background-color: #ddd;
+    padding: 0 10px;
+    grid-template-columns: 1fr; /* تک‌ستونه */
+  }
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html dir="rtl" lang="en">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="./fontawesome-free-7.3.1-web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>foodSite</title>
+  </head>
+  <body>
+   
+    <!-- cart Modal -->
+    <div class="cartModal hiddenModal" >
+      <div class="cart-header">
+        <h2>سبد خرید</h2>
+        <i
+          id="closeModal"
+          style="cursor: pointer; padding: 0.5rem"
+          class="fa fa-times fa-2x"
+          aria-hidden="true"
+        ></i>
+      </div>
+      <div class="ContentContainer">
+        <table class="table">
+          <thead>
+            <tr class="tableHead">
+              <th>تصویر</th>
+              <th class="cell">نام</th>
+              <th class="cell">قیمت</th>
+              <th class="cell">تعداد</th>
+              <th class="cell">مجموع قیمت</th>
+              <th class="cell">عملیات</th>
+            </tr>
+          </thead>
+          
+          <tbody class="cartDetailsModal">
+          
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+
+    <!--header-->
+    <header class="header">
+      <div class="Logo-container">
+        <img
+          style="
+            width: 4rem;
+            height: 4rem;
+            border-radius: 50%;
+            background-color: transparent;
+          "
+          src="./Asset/images.png"
+          alt="Logo"
+        />
+      </div>
+      <div class="search-Container">
+        <input class="inputSearch" type="text" placeholder="جستجوی غذا. . . " />
+        <button class="search-btn">جستجو</button>
+      </div>
+      <div class="AuthSectionContainer">
+        <div class="Authsection" style="display: none"></div>
+
+        <div class="cartSection">
+          <a href="#" class="cartLink">
+            <span id="cartCount" class="cartCount">0</span>
+            <i
+              id="cartICon"
+              class="fa-solid fa-cart-shopping fa-2x loggedUserIcon"
+            >
+            </i>
+          </a>
+        </div>
+      </div>
+    </header>
+    <section class="searchByGeo-container">
+      <ul class="country-list">
+        <li class="country"></li>
+        <li class="country"></li>
+        <li class="country"></li>
+        <li class="country"></li>
+        <li class="country"></li>
+        <li class="country"></li>
+        <li class="country"></li>
+        <li class="country"></li>
+      </ul>
+    </section>
+    <main class="main">
+      <div class="filterBox-container">filter Box</div>
+      <div class="card-container"></div>
+    </main>
+    <footer class="footer">
+      <h1>Footer</h1>
+    </footer>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
