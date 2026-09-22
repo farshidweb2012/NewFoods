@@ -17,9 +17,8 @@
     <title>foodSite</title>
   </head>
   <body>
-   
     <!-- cart Modal -->
-    <div class="cartModal hiddenModal" >
+    <div class="cartModal">
       <div class="cart-header">
         <h2>سبد خرید</h2>
         <i
@@ -31,7 +30,7 @@
       </div>
       <div class="ContentContainer">
         <table class="table">
-          <thead>
+          <thead id="theadRow">
             <tr class="tableHead">
               <th>تصویر</th>
               <th class="cell">نام</th>
@@ -41,14 +40,11 @@
               <th class="cell">عملیات</th>
             </tr>
           </thead>
-          
-          <tbody class="cartDetailsModal">
-          
-          </tbody>
+
+          <tbody class="cartDetailsModal"></tbody>
         </table>
       </div>
     </div>
-
 
     <!--header-->
     <header class="header">
@@ -83,20 +79,67 @@
         </div>
       </div>
     </header>
-    <section class="searchByGeo-container">
+    <div class="searchByGeo-container">
       <ul class="country-list">
-        <li class="country"></li>
-        <li class="country"></li>
-        <li class="country"></li>
-        <li class="country"></li>
-        <li class="country"></li>
-        <li class="country"></li>
-        <li class="country"></li>
-        <li class="country"></li>
+        <li data-region="Japanese" class="country">
+          <img src="./Asset//flag/japan.png" class="country-image" />
+          <p>Japanese</p>
+        </li>
+        <li data-region="Indian" class="country">
+          <img src="./Asset//flag/indian.png" class="country-image" />
+          <p>Indian</p>
+        </li>
+        <li data-region="France" class="country">
+          <img src="./Asset//flag/france.png" class="country-image" />
+          <p>France</p>
+        </li>
+        <li data-region="Chinese" class="country">
+          <img src="./Asset//flag/chines.png" class="country-image" />
+          <p>Chinese</p>
+        </li>
+        <li data-region="Turkish" class="country">
+          <img src="./Asset//flag/turke.png" class="country-image" />
+          <p>Turkish</p>
+        </li>
+        <li data-region="Italian" class="country">
+          <img src="./Asset//flag/italy.png" class="country-image" />
+          <p>Italian</p>
+        </li>
       </ul>
-    </section>
+    </div>
     <main class="main">
-      <div class="filterBox-container">filter Box</div>
+      <div class="filterBox-container">
+        <h1 style="background-color: red">فیلتر ها</h1>
+        <div class="flex Filter-row-2" style="background-color: yellow">
+          <h3>فیلتر بر اساس مواد اولیه</h3>
+          <select id="filterByIngridiant">
+            <option default value="">انتخاب مواد اولیه</option>
+            <option value="chicken_breast">مرغ</option>
+            <option value="rice">برنح</option>
+            <option value="beef">گوشت</option>
+          </select>
+        </div>
+        <div
+          class="flex filter-row-3"
+          style="background-color: rgb(118, 202, 129)"
+        >
+          <h3>فیلتر بر اساس دسته بندی</h3>
+          <select id="filterBycategory">
+            <option default value="">همه ی دسته بندی ها</option>
+            <option value="Beef">گوشتی</option>
+            <option value="Chicken">مرغ</option>
+            <option value="Dessert">دسرها</option>
+            <option value="Lamb">گوشت بره</option>
+            <option value="Breakfast">صبحانه</option>
+            <option value="Pasta">پاستا</option>
+            <option value="Seafood">دریایی</option>
+            <option value="Vegetarian">سبزیجات</option>
+          </select>
+        </div>
+        <div style="background-color: white; display: flex; justify-content: center; align-items: center;" class="filter-row-4">
+          <button id="clearFilter" style="display: inline-block; height: 2rem;">پاک کردن همه ی فیلترها <i class="fa-regular fa-trash-can"></i></button>
+        </div>
+      </div>
       <div class="card-container"></div>
     </main>
     <footer class="footer">

@@ -20,11 +20,7 @@ body {
   flex-wrap: wrap;
   padding: 1rem;
 }
-.searchByGeo-container {
-  background-color: rgb(123, 209, 130);
-  width: 100;
-  height: 12rem;
-}
+
 .AuthSectionContainer {
   width: 10rem;
   height: 4rem;
@@ -176,6 +172,54 @@ body {
     transform 0.2s,
     box-shadow 0.2s;
 }
+.searchByGeo-container {
+  width: 100;
+  height: 15rem;
+}
+.country {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+.country-image {
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+}
+.active {
+  border: 4px solid red;
+}
+.country-list {
+  background-color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4rem;
+  list-style: none;
+  height: 100%;
+}
+.filterBox-container{
+    padding-top: 2rem;
+    display: grid;
+   grid-template-rows: 5rem 10rem 10rem 3rem;
+   text-align: center;
+}
+.flex{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+select{
+  display: inline-block;
+   width: 10rem;
+   height: 2.5rem;
+   font-size: 1rem;
+   font-weight: 500;
+}
 .footer {
   color: #fff;
   display: flex;
@@ -190,9 +234,9 @@ body {
   grid-template-rows: 10% 85%;
   gap: 2rem;
   height: auto;
- 
+  display: none;
 }
- 
+
 .toggleModal {
   display: block;
 }

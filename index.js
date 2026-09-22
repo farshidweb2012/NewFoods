@@ -5,6 +5,8 @@ let cart = [];
 let modalDiv = document.querySelector("modalContent");
 let cartIcon = document.getElementById("cartICon");
 let modal = document.querySelector(".cartModal");
+let theadRow = document.getElementById("theadRow");
+
 async function fetchData() {
   try {
     const response = await fetch(
@@ -157,17 +159,28 @@ function manageAuthSection() {
   }
 }
 function renderCartModal() {
- 
   const TableContent = document.querySelector(".cartDetailsModal");
   const cart = loadUserCart();
 
   if (!modal) return;
 
   if (cart.length === 0) {
+    theadRow.innerHTML = "";
     TableContent.innerHTML = `
       <h3>سبد خرید شما خالی است</h3>
     `;
     return;
+  } else {
+    theadRow.innerHTML = `
+      <tr class="tableHead">
+              <th>تصویر</th>
+              <th class="cell">نام</th>
+              <th class="cell">قیمت</th>
+              <th class="cell">تعداد</th>
+              <th class="cell">مجموع قیمت</th>
+              <th class="cell">عملیات</th>
+            </tr>
+    `;
   }
 
   TableContent.innerHTML = "";
@@ -196,8 +209,7 @@ cartIcon.addEventListener("click", () => {
   renderCartModal();
 });
 document.getElementById("closeModal").addEventListener("click", () => {
-  modal.style.display ='none'
- 
+  modal.classList.remove("toggleModal");
 });
 //////////toggle modal
 
@@ -223,6 +235,106 @@ function changeQuantity(foodid, flag) {
 }
 
 ///
+document.querySelector(".search-btn").addEventListener("click", () => {
+  let searchInput = document.querySelector(".inputSearch").value.trim();
+  serchByinput(searchInput);
+});
+
+async function serchByinput(inputValue) {
+  try {
+    const response = await fetch(
+      `https://www.themealdb.com/api/json/v1/1/search.php?s=${inputValue}`,
+    );
+    const data = await response.json();
+
+    let foods = data.meals.map((food) => {
+      // price between 50 and 60 inclusive
+      food.price = Math.floor(Math.random() * (60 - 50 + 1)) + 50;
+
+      return food;
+    });
+    renderDataToDom(foods);
+  } catch (error) {
+    console.log(error);
+  }
+}
+//////
+document.querySelector(".inputSearch").addEventListener("blur", (e) => {
+  serchByinput(e.target.value.trim());
+});
+
+//////add border red to region when selected
+document.querySelectorAll(".country-image").forEach((countryImg) => {
+  countryImg.addEventListener("click", (e) => {
+    document.querySelectorAll(".country-image").forEach((image) => {
+      image.classList.remove("active");
+    });
+
+    e.currentTarget.classList.add("active");
+  });
+});
+
+//////////////////filter By region
+const CountryList = document.querySelectorAll(".country");
+CountryList.forEach((Country) => {
+  Country.addEventListener("click", (e) => {
+    const areaValue = e.target.parentElement.dataset.region;
+
+    filterFoods(areaValue, "a");
+  });
+});  
+
+//////////filter by ingrediant
+document
+  .getElementById("filterByIngridiant")
+  .addEventListener("change", (e) => {
+    const inputvalue = e.target.value;
+    filterFoods(inputvalue, "i");
+  }); /////filter by Category
+document.getElementById("filterBycategory").addEventListener("change", (e) => {
+  const inputCategory = e.target.value;
+  filterFoods(inputCategory, "c");
+});
+/////////
+document.getElementById("clearFilter").addEventListener("click", () => {
+  document.querySelector(".inputSearch").value = "";
+  document.getElementById("filterByIngridiant").value = "";
+  document.getElementById("filterBycategory").value = "";
+  
+  fetchData();
+});
+/////////////filter foods
+async function filterFoods(value, type) {
+  try {
+    let url;
+    switch (type) {
+      case "i":
+        url = `https://www.themealdb.com/api/json/v1/1/filter.php?i=${value}`;
+        break;
+
+      case "c":
+        url = `https://www.themealdb.com/api/json/v1/1/filter.php?c=${value}`;
+        break;
+      case "a":
+        url = `https://www.themealdb.com/api/json/v1/1/filter.php?a=${value}`;
+        break;
+      default:
+        url = "https://www.themealdb.com/api/json/v1/1/search.php?s";
+
+        break;
+    }
+    const res = await fetch(url);
+    const data = await res.json();
+    const foods = (data.meals || []).map((food) => {
+      food.price = Math.floor(Math.random() * (60 - 50 + 1)) + 50;
+      return food;
+    });
+
+    renderDataToDom(foods);
+  } catch (error) {
+    console.group(error);
+  }
+}
 
 /////////end of show cart in modal
 manageAuthSection();
