@@ -50,13 +50,15 @@
     <header class="header">
       <div class="Logo-container">
         <img
+          
           style="
-            width: 4rem;
-            height: 4rem;
+            width: 6rem;
+            height: 6rem;
             border-radius: 50%;
-            background-color: transparent;
+             border: #1f1f1f solid 2px  ;
+             overflow: hidden;
           "
-          src="./Asset/images.png"
+          src="./Asset/food-com-logo-vector.svg"
           alt="Logo"
         />
       </div>
@@ -79,13 +81,15 @@
         </div>
       </div>
     </header>
+    
     <div class="searchByGeo-container">
+      <h2 style="text-align: center; background-color: red;display: flex; align-items: center; justify-content: center;">جستجوی غذاها براساس ناحیه ی جغرافیایی</h2>
       <ul class="country-list">
         <li data-region="Japanese" class="country">
-          <img src="./Asset//flag/japan.png" class="country-image" />
+          <img    src="./Asset//flag/japan.png" class="country-image" />
           <p>Japanese</p>
         </li>
-        <li data-region="Indian" class="country">
+        <li data-region="India" class="country">
           <img src="./Asset//flag/indian.png" class="country-image" />
           <p>Indian</p>
         </li>
@@ -108,9 +112,9 @@
       </ul>
     </div>
     <main class="main">
-      <div class="filterBox-container">
-        <h1 style="background-color: red">فیلتر ها</h1>
-        <div class="flex Filter-row-2" style="background-color: yellow">
+      <div style="background-color: #fff;" class="filterBox-container">
+        <h1>فیلتر ها</h1>
+        <div class="flex Filter-row-2" >
           <h3>فیلتر بر اساس مواد اولیه</h3>
           <select id="filterByIngridiant">
             <option default value="">انتخاب مواد اولیه</option>
@@ -142,8 +146,45 @@
       </div>
       <div class="card-container"></div>
     </main>
-    <footer class="footer">
-      <h1>Footer</h1>
+    <footer class="footer" style="background: #1f1f1f; color: #fff; padding: 2rem 1.5rem 1rem; margin-top: 2rem;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; align-items: flex-start;">
+        <div style="flex: 1 1 220px;">
+          <h2 style="margin: 0 0 0.75rem; color: #ffb703;">FoodSite</h2>
+          <p style="margin: 0; line-height: 1.8; color: #d8d8d8;">
+            تجربه‌ای خوشمزه از غذاهای متنوع و باکیفیت برای هر سلیقه‌ای.
+          </p>
+        </div>
+
+        <div style="flex: 1 1 180px;">
+          <h3 style="margin: 0 0 0.75rem; color: #fff;">لینک‌ها</h3>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 2; color: #d8d8d8;">
+            <li><a href="#" style="color: inherit; text-decoration: none;">خانه</a></li>
+            <li><a href="#" style="color: inherit; text-decoration: none;">منو</a></li>
+            <li><a href="#" style="color: inherit; text-decoration: none;">درباره ما</a></li>
+            <li><a href="#" style="color: inherit; text-decoration: none;">تماس با ما</a></li>
+          </ul>
+        </div>
+
+        <div style="flex: 1 1 220px;">
+          <h3 style="margin: 0 0 0.75rem; color: #fff;">تماس</h3>
+          <p style="margin: 0.25rem 0; color: #d8d8d8;">
+            <i class="fa-solid fa-location-dot" style="margin-left: 0.5rem; color: #ffb703;"></i>
+            تهران، خیابان اصلی
+          </p>
+          <p style="margin: 0.25rem 0; color: #d8d8d8;">
+            <i class="fa-solid fa-phone" style="margin-left: 0.5rem; color: #ffb703;"></i>
+            021-12345678
+          </p>
+          <p style="margin: 0.25rem 0; color: #d8d8d8;">
+            <i class="fa-solid fa-envelope" style="margin-left: 0.5rem; color: #ffb703;"></i>
+            info@foodsite.com
+          </p>
+        </div>
+      </div>
+
+      <div style="border-top: 1px solid rgba(255,255,255,0.15); margin-top: 1.5rem; padding-top: 1rem; text-align: center; color: #d8d8d8; font-size: 0.95rem;">
+        © 2025 FoodSite. تمامی حقوق محفوظ است.
+      </div>
     </footer>
 
     <script src="./index.js"></script>

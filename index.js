@@ -6,6 +6,7 @@ let modalDiv = document.querySelector("modalContent");
 let cartIcon = document.getElementById("cartICon");
 let modal = document.querySelector(".cartModal");
 let theadRow = document.getElementById("theadRow");
+let flagFilter = false;
 
 async function fetchData() {
   try {
@@ -38,8 +39,8 @@ function renderDataToDom(foods) {
     card.classList.add("card");
     card.setAttribute("id", `card-${index}`);
     card.innerHTML = `
-     <img
-            style="width: 100%; height: 80%"
+     <img   
+            style="width: 100%; height: 80%;overflow: hidden;"
             src="${food.strMealThumb}"
             alt="foodImageNot found"
           />
@@ -81,6 +82,7 @@ function saveUserCart() {
   const username = localStorage.getItem("loggedInUser");
   localStorage.setItem(`cart_${username}`, JSON.stringify(cart));
 }
+
 //////////////////////////updateCart()
 function updateCart() {
   const cartCount = document.getElementById("cartCount");
@@ -273,6 +275,7 @@ document.querySelectorAll(".country-image").forEach((countryImg) => {
     e.currentTarget.classList.add("active");
   });
 });
+//////
 
 //////////////////filter By region
 const CountryList = document.querySelectorAll(".country");
@@ -282,7 +285,7 @@ CountryList.forEach((Country) => {
 
     filterFoods(areaValue, "a");
   });
-});  
+});
 
 //////////filter by ingrediant
 document
@@ -300,7 +303,10 @@ document.getElementById("clearFilter").addEventListener("click", () => {
   document.querySelector(".inputSearch").value = "";
   document.getElementById("filterByIngridiant").value = "";
   document.getElementById("filterBycategory").value = "";
-  
+  document.querySelectorAll(".country-image.active").forEach((image) => {
+    image.classList.remove("active");
+  });
+ 
   fetchData();
 });
 /////////////filter foods
@@ -343,3 +349,5 @@ window.addEventListener("load", () => {
   manageAuthSection();
   updateCart();
 });
+
+

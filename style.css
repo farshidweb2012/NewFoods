@@ -173,8 +173,11 @@ body {
     box-shadow 0.2s;
 }
 .searchByGeo-container {
+  display: grid;
+  grid-template-rows: 20% 80%;
+  border: 1px solid black;
   width: 100;
-  height: 15rem;
+  height: 17rem;
 }
 .country {
   display: flex;
@@ -221,14 +224,21 @@ select{
    font-weight: 500;
 }
 .footer {
-  color: #fff;
+  color: #f8fafc;
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-wrap: wrap;
   width: 100%;
-  height: 10rem;
-  background-color: #222;
+  min-height: 8rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: linear-gradient(135deg, #1e1b4b, #312e81);
+  border-top: 4px solid #4f46e5;
+  text-align: center;
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
+  line-height: 1.6;
 }
+
 .cartModal {
   display: grid;
   grid-template-rows: 10% 85%;
@@ -283,4 +293,122 @@ td {
 }
 #addMinesBtn.add {
   background-color: rgba(53, 235, 92, 0.877);
+}
+
+
+/* Responsive layout */
+@media (max-width: 900px) {
+  
+  .header {
+    height: auto;
+    min-height: 7rem;
+    gap: 1rem;
+  }
+.Logo-container{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+  .main {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .filterBox-container {
+    width: 100%;
+    height: auto;
+    min-height: 20rem;
+    grid-template-rows: auto;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .card-container {
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    justify-items: center;
+  }
+
+  .country-list {
+    gap: 1.5rem;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 1rem;
+  }
+
+  .cartModal {
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    justify-content: center;
+    padding: 0.75rem;
+  }
+
+  .Logo-container,
+  .search-Container,
+  .AuthSectionContainer {
+    width: 100%;
+  }
+
+  .search-Container .inputSearch {
+    width: 100%;
+  }
+
+  .search-Container .search-btn {
+    flex: 0 0 4rem;
+  }
+
+  .AuthSectionContainer {
+    height: 3.5rem;
+  }
+
+  .main {
+    padding: 0.5rem;
+  }
+
+  .card-container {
+    grid-template-columns: 1fr;
+    padding: 0.5rem;
+  }
+
+  .card {
+    width: min(100%, 18rem);
+  }
+
+  .searchByGeo-container {
+    height: auto;
+    min-height: 17rem;
+  }
+
+  .country-list {
+    gap: 1rem;
+  }
+
+  .cartModal {
+    width: 95%;
+    padding: 1rem;
+  }
+
+  .cart-header {
+    padding: 1rem;
+  }
+
+  .ContentContainer {
+    overflow-x: auto;
+  }
+
+  .table {
+    min-width: 35rem;
+  }
+
+  .footer {
+    min-height: auto;
+    padding: 1rem 0.75rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
 }
