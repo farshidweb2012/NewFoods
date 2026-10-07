@@ -9,7 +9,7 @@
     />
     <link
       rel="stylesheet"
-      href="./fontawesome-free-7.3.1-web/css/all.min.css"
+      href="./Asset/fontawesome-free-6.5.1-web/css/all.css"
     />
     <link rel="stylesheet" href="./style.css" />
     <meta charset="UTF-8" />
@@ -50,13 +50,12 @@
     <header class="header">
       <div class="Logo-container">
         <img
-          
           style="
             width: 6rem;
             height: 6rem;
             border-radius: 50%;
-             border: #1f1f1f solid 2px  ;
-             overflow: hidden;
+            border: #1f1f1f solid 2px;
+            overflow: hidden;
           "
           src="./Asset/food-com-logo-vector.svg"
           alt="Logo"
@@ -81,12 +80,22 @@
         </div>
       </div>
     </header>
-    
+
     <div class="searchByGeo-container">
-      <h2 style="text-align: center; background-color: red;display: flex; align-items: center; justify-content: center;">جستجوی غذاها براساس ناحیه ی جغرافیایی</h2>
+      <h2
+        style="
+          text-align: center;
+          background-color: red;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        "
+      >
+        جستجوی غذاها براساس ناحیه ی جغرافیایی
+      </h2>
       <ul class="country-list">
         <li data-region="Japanese" class="country">
-          <img    src="./Asset//flag/japan.png" class="country-image" />
+          <img src="./Asset//flag/japan.png" class="country-image" />
           <p>Japanese</p>
         </li>
         <li data-region="India" class="country">
@@ -112,9 +121,9 @@
       </ul>
     </div>
     <main class="main">
-      <div style="background-color: #fff;" class="filterBox-container">
+      <div style="background-color: #fff" class="filterBox-container">
         <h1>فیلتر ها</h1>
-        <div class="flex Filter-row-2" >
+        <div class="flex Filter-row-2">
           <h3>فیلتر بر اساس مواد اولیه</h3>
           <select id="filterByIngridiant">
             <option default value="">انتخاب مواد اولیه</option>
@@ -123,10 +132,7 @@
             <option value="beef">گوشت</option>
           </select>
         </div>
-        <div
-          class="flex filter-row-3"
-          style="background-color: rgb(118, 202, 129)"
-        >
+        <div class="flex filter-row-3">
           <h3>فیلتر بر اساس دسته بندی</h3>
           <select id="filterBycategory">
             <option default value="">همه ی دسته بندی ها</option>
@@ -140,49 +146,115 @@
             <option value="Vegetarian">سبزیجات</option>
           </select>
         </div>
-        <div style="background-color: white; display: flex; justify-content: center; align-items: center;" class="filter-row-4">
-          <button id="clearFilter" style="display: inline-block; height: 2rem;">پاک کردن همه ی فیلترها <i class="fa-regular fa-trash-can"></i></button>
+        <div
+          style="
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+          "
+          class="filter-row-4"
+        >
+          <button id="clearFilter" style="display: inline-block; height: 2rem">
+            پاک کردن همه ی فیلترها <i class="fa-regular fa-trash-can"></i>
+          </button>
         </div>
       </div>
+
+      
       <div class="card-container"></div>
     </main>
-    <footer class="footer" style="background: #1f1f1f; color: #fff; padding: 2rem 1.5rem 1rem; margin-top: 2rem;">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; align-items: flex-start;">
-        <div style="flex: 1 1 220px;">
-          <h2 style="margin: 0 0 0.75rem; color: #ffb703;">FoodSite</h2>
-          <p style="margin: 0; line-height: 1.8; color: #d8d8d8;">
+    <footer
+      class="footer"
+      style="
+        background: #1f1f1f;
+        color: #fff;
+        padding: 2rem 1.5rem 1rem;
+        margin-top: 2rem;
+      "
+    >
+      <div
+        style="
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: 2rem;
+          align-items: flex-start;
+        "
+      >
+        <div style="flex: 1 1 220px">
+          <h2 style="margin: 0 0 0.75rem; color: #ffb703">FoodSite</h2>
+          <p style="margin: 0; line-height: 1.8; color: #d8d8d8">
             تجربه‌ای خوشمزه از غذاهای متنوع و باکیفیت برای هر سلیقه‌ای.
           </p>
         </div>
 
-        <div style="flex: 1 1 180px;">
-          <h3 style="margin: 0 0 0.75rem; color: #fff;">لینک‌ها</h3>
-          <ul style="list-style: none; padding: 0; margin: 0; line-height: 2; color: #d8d8d8;">
-            <li><a href="#" style="color: inherit; text-decoration: none;">خانه</a></li>
-            <li><a href="#" style="color: inherit; text-decoration: none;">منو</a></li>
-            <li><a href="#" style="color: inherit; text-decoration: none;">درباره ما</a></li>
-            <li><a href="#" style="color: inherit; text-decoration: none;">تماس با ما</a></li>
+        <div style="flex: 1 1 180px">
+          <h3 style="margin: 0 0 0.75rem; color: #fff">لینک‌ها</h3>
+          <ul
+            style="
+              list-style: none;
+              padding: 0;
+              margin: 0;
+              line-height: 2;
+              color: #d8d8d8;
+            "
+          >
+            <li>
+              <a href="#" style="color: inherit; text-decoration: none">خانه</a>
+            </li>
+            <li>
+              <a href="#" style="color: inherit; text-decoration: none">منو</a>
+            </li>
+            <li>
+              <a href="#" style="color: inherit; text-decoration: none"
+                >درباره ما</a
+              >
+            </li>
+            <li>
+              <a href="#" style="color: inherit; text-decoration: none"
+                >تماس با ما</a
+              >
+            </li>
           </ul>
         </div>
 
-        <div style="flex: 1 1 220px;">
-          <h3 style="margin: 0 0 0.75rem; color: #fff;">تماس</h3>
-          <p style="margin: 0.25rem 0; color: #d8d8d8;">
-            <i class="fa-solid fa-location-dot" style="margin-left: 0.5rem; color: #ffb703;"></i>
+        <div style="flex: 1 1 220px">
+          <h3 style="margin: 0 0 0.75rem; color: #fff">تماس</h3>
+          <p style="margin: 0.25rem 0; color: #d8d8d8">
+            <i
+              class="fa-solid fa-location-dot"
+              style="margin-left: 0.5rem; color: #ffb703"
+            ></i>
             تهران، خیابان اصلی
           </p>
-          <p style="margin: 0.25rem 0; color: #d8d8d8;">
-            <i class="fa-solid fa-phone" style="margin-left: 0.5rem; color: #ffb703;"></i>
+          <p style="margin: 0.25rem 0; color: #d8d8d8">
+            <i
+              class="fa-solid fa-phone"
+              style="margin-left: 0.5rem; color: #ffb703"
+            ></i>
             021-12345678
           </p>
-          <p style="margin: 0.25rem 0; color: #d8d8d8;">
-            <i class="fa-solid fa-envelope" style="margin-left: 0.5rem; color: #ffb703;"></i>
+          <p style="margin: 0.25rem 0; color: #d8d8d8">
+            <i
+              class="fa-solid fa-envelope"
+              style="margin-left: 0.5rem; color: #ffb703"
+            ></i>
             info@foodsite.com
           </p>
         </div>
       </div>
 
-      <div style="border-top: 1px solid rgba(255,255,255,0.15); margin-top: 1.5rem; padding-top: 1rem; text-align: center; color: #d8d8d8; font-size: 0.95rem;">
+      <div
+        style="
+          border-top: 1px solid rgba(255, 255, 255, 0.15);
+          margin-top: 1.5rem;
+          padding-top: 1rem;
+          text-align: center;
+          color: #d8d8d8;
+          font-size: 0.95rem;
+        "
+      >
         © 2025 FoodSite. تمامی حقوق محفوظ است.
       </div>
     </footer>
